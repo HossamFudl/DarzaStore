@@ -3,6 +3,7 @@ const helmet = require("helmet");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const { env } = require("./config/env");
+const notFound = require("./middlewares/notFound");
 
 const app = express();
 
@@ -14,5 +15,7 @@ app.use(cookieParser());
 app.use("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
+
+app.use(notFound);
 
 module.exports = app;
