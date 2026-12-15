@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Red cap">
+<rect width="400" height="500" fill="#F2F3F5"/>
+<ellipse cx="200" cy="452" rx="125" ry="12" fill="#16181D" opacity=".12"/>
+<ellipse cx="200" cy="456" rx="120" ry="12" fill="#16181D" opacity=".12"/>
+<path d="M92 300 Q90 140 200 130 Q310 140 308 300 Z" fill="#D9303E" stroke="#16181D" stroke-opacity=".3" stroke-width="2"/>
+<path d="M60 300 Q200 276 340 300 Q360 322 330 340 Q200 372 70 340 Q40 322 60 300 Z" fill="#B3202D" stroke="#16181D" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M200 130 V298" stroke="#16181D" stroke-opacity=".25" stroke-width="2"/><path d="M146 140 Q140 220 150 296" fill="none" stroke="#16181D" stroke-opacity=".25" stroke-width="2"/><path d="M254 140 Q260 220 250 296" fill="none" stroke="#16181D" stroke-opacity=".25" stroke-width="2"/>
+<circle cx="200" cy="130" r="9" fill="#B3202D" stroke="#16181D" stroke-opacity=".3" stroke-width="2"/>
+<path d="M172 226 H228" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 11"/>
+<clipPath id="crown"><path d="M92 300 Q90 140 200 130 Q310 140 308 300 Z"/></clipPath><g clip-path="url(#crown)"><path d="M90 300 Q90 170 150 130 L146 300 Z" fill="#fff" opacity="0.2"/><path d="M254 130 Q310 160 310 300 L254 300 Z" fill="#16181D" opacity="0.16"/></g>
+<path d="M72 336 Q200 366 328 336" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+</svg>

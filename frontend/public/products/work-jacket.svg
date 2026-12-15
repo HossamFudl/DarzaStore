@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Olive work jacket">
+<rect width="400" height="500" fill="#F2F3F5"/>
+<ellipse cx="200" cy="452" rx="125" ry="12" fill="#16181D" opacity=".12"/>
+<path d="M142 78 L200 108 L258 78 L334 106 L376 340 L324 350 L300 214 L296 424 Q200 438 104 424 L100 214 L76 350 L24 340 L66 106 Z" fill="#6B7048" stroke="#16181D" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M142 78 L200 108 L258 78 L276 96 L236 150 L200 112 L164 150 L124 96 Z" fill="#5B6040" stroke="#16181D" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M200 112 L200 428" stroke="#16181D" stroke-opacity=".35" stroke-width="2"/>
+<circle cx="188" cy="170" r="5" fill="#3F4329" stroke="#16181D" stroke-opacity=".4"/><circle cx="188" cy="224" r="5" fill="#3F4329" stroke="#16181D" stroke-opacity=".4"/><circle cx="188" cy="278" r="5" fill="#3F4329" stroke="#16181D" stroke-opacity=".4"/><circle cx="188" cy="332" r="5" fill="#3F4329" stroke="#16181D" stroke-opacity=".4"/>
+<path d="M120 300 H176 V372 H120 Z" fill="#5B6040" stroke="#16181D" stroke-opacity=".3" stroke-width="2"/><path d="M224 300 H280 V372 H224 Z" fill="#5B6040" stroke="#16181D" stroke-opacity=".3" stroke-width="2"/>
+<path d="M126 306 H170 V366 H126 Z" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M230 306 H274 V366 H230 Z" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+<path d="M100 214 L104 424 Q126 428 150 429 L150 230 Z" fill="#16181D" opacity="0.1"/><path d="M296 214 L300 424 Q276 428 250 429 L250 230 Z" fill="#16181D" opacity="0.18"/><path d="M84 130 L150 106 L150 230 L98 250 Z" fill="#fff" opacity="0.12"/>
+<path d="M100 218 L104 418" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M300 218 L296 418" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M110 414 Q200 428 290 414" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+</svg>

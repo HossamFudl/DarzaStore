@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Charcoal hoodie">
+<rect width="400" height="500" fill="#C9DAEE"/>
+<ellipse cx="200" cy="452" rx="125" ry="12" fill="#16181D" opacity=".12"/>
+<path d="M148 92 Q200 128 252 92 L322 118 L372 330 L326 340 L298 220 L294 420 Q200 436 106 420 L102 220 L74 340 L28 330 L78 118 Z" fill="#3A3F4A" stroke="#16181D" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M140 90 Q150 40 200 38 Q250 40 260 90 Q200 140 140 90 Z" fill="#2E323C" stroke="#16181D" stroke-opacity=".3" stroke-width="2"/>
+<path d="M160 90 Q200 126 240 90 Q236 66 200 62 Q164 66 160 90 Z" fill="#16181D" opacity=".5"/>
+<path d="M130 340 Q200 366 270 340 L282 396 Q200 410 118 396 Z" fill="#2E323C" stroke="#16181D" stroke-opacity=".3" stroke-width="2"/>
+<path d="M102 220 L106 420 Q128 424 150 425 L150 230 Z" fill="#16181D" opacity="0.1"/><path d="M294 220 L298 420 Q276 424 250 425 L250 230 Z" fill="#16181D" opacity="0.18"/><path d="M84 140 L150 112 L150 230 L100 250 Z" fill="#fff" opacity="0.1"/>
+<path d="M102 224 L106 416" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M298 224 L294 416" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M110 414 Q200 428 290 414" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M78 126 L102 226" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M322 126 L298 226" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+</svg>

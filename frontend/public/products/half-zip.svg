@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Sky blue half-zip sweatshirt">
+<rect width="400" height="500" fill="#F2F3F5"/>
+<ellipse cx="200" cy="452" rx="125" ry="12" fill="#16181D" opacity=".12"/>
+<path d="M150 84 Q200 118 250 84 L322 112 L372 322 L326 332 L298 214 L294 420 Q200 436 106 420 L102 214 L74 332 L28 322 L78 112 Z" fill="#8FB8E6" stroke="#16181D" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M150 84 Q200 118 250 84 L254 120 Q200 150 146 120 Z" fill="#7BA7DA" stroke="#16181D" stroke-opacity=".3" stroke-width="2"/>
+<rect x="195" y="108" width="10" height="120" rx="3" fill="#C9CCD3" stroke="#16181D" stroke-opacity=".4"/>
+<path d="M200 228 l-7 14 h14 z" fill="#16181D" opacity=".6"/>
+<path d="M102 214 L106 420 Q128 424 150 425 L150 230 Z" fill="#16181D" opacity="0.07"/><path d="M294 214 L298 420 Q276 424 250 425 L250 230 Z" fill="#16181D" opacity="0.13"/><path d="M84 140 L150 114 L150 230 L100 250 Z" fill="#fff" opacity="0.2"/>
+<path d="M106 396 Q200 410 294 396 L294 420 Q200 436 106 420 Z" fill="#7BA7DA" opacity=".8"/>
+<path d="M102 218 L106 392" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M298 218 L294 392" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M110 392 Q200 405 290 392" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+</svg>

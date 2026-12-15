@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Natural canvas tote bag">
+<rect width="400" height="500" fill="#C9DAEE"/>
+<ellipse cx="200" cy="452" rx="125" ry="12" fill="#16181D" opacity=".12"/>
+<path d="M128 176 C128 40 272 40 272 176" fill="none" stroke="#A89878" stroke-width="12" stroke-linecap="round"/>
+<path d="M156 176 C156 78 244 78 244 176" fill="none" stroke="#B9A98A" stroke-width="12" stroke-linecap="round"/>
+<path d="M82 170 H318 L338 436 Q200 450 62 436 Z" fill="#E6DCC6" stroke="#16181D" stroke-opacity=".3" stroke-width="2" stroke-linejoin="round"/>
+<path d="M82 170 H120 L112 440 Q86 440 62 436 Z" fill="#16181D" opacity="0.07"/><path d="M286 170 H318 L338 436 Q312 440 280 441 Z" fill="#16181D" opacity="0.12"/><path d="M130 180 H200 L196 430 L126 430 Z" fill="#fff" opacity="0.2"/>
+<path d="M82 170 H318 V196 H82 Z" fill="#16181D" opacity=".07"/>
+<path d="M90 200 H310" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M70 424 Q200 438 330 424" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M84 176 L66 430" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M316 176 L334 430" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+<path d="M168 300 H232" stroke="#D9303E" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 11"/>
+</svg>

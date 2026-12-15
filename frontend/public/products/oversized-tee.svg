@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Oversized white T-shirt">
+<rect width="400" height="500" fill="#C9DAEE"/>
+<ellipse cx="200" cy="452" rx="125" ry="12" fill="#16181D" opacity=".12"/>
+<path d="M148 78 Q200 112 252 78 L334 108 L374 192 L312 218 L292 192 L292 416 Q200 430 108 416 L108 192 L88 218 L26 192 L66 108 Z" fill="#FBFBFA" stroke="#16181D" stroke-opacity=".25" stroke-width="2" stroke-linejoin="round"/>
+
+<path d="M108 192 L108 416 Q130 420 150 421 L150 200 Z" fill="#16181D" opacity="0.06"/><path d="M292 192 L292 416 Q270 420 250 421 L250 200 Z" fill="#16181D" opacity="0.1"/>
+<path d="M170 300 Q200 330 240 310 L236 320 Q200 345 168 312 Z" fill="#16181D" opacity="0.07"/><path d="M120 120 L160 100 L150 200 L120 200 Z" fill="#fff" opacity="0.18"/>
+<path d="M148 78 Q200 120 252 78 L246 74 Q200 106 154 74 Z" fill="#16181D" opacity=".16"/>
+<path d="M150 88 Q200 124 250 88" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M108 196 L108 412" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M292 196 L292 412" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/><path d="M120 402 Q200 414 280 402" fill="none" stroke="#16181D" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+</svg>
