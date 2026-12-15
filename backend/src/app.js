@@ -6,6 +6,8 @@ const { env } = require("./config/env");
 const notFound = require("./middlewares/notFound");
 const { errorHandler } = require("./middlewares/errorHandler");
 
+const categoryRoutes = require("./modules/categories/categories.routes");
+
 const app = express();
 
 app.use(helmet());
@@ -16,6 +18,7 @@ app.use(cookieParser());
 app.use("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
+app.use("/api/categories", categoryRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
