@@ -4,6 +4,7 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const { env } = require("./config/env");
 const notFound = require("./middlewares/notFound");
+const { errorHandler } = require("./middlewares/errorHandler");
 
 const app = express();
 
@@ -17,5 +18,6 @@ app.use("/api/health", (req, res) => {
 });
 
 app.use(notFound);
+app.use(errorHandler);
 
 module.exports = app;
