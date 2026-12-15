@@ -1,4 +1,4 @@
-export const brand = {
+const brand = {
   name: "DARZA",
   tagline: "Made close to home",
   email: "hello@darza.example",
@@ -8,3 +8,5 @@ export const brand = {
   accent: "#D9303E",
   ink: "#16181D",
 };
+
+module.exports = { brand };
