@@ -35,7 +35,11 @@ const productService = {
     if (!product) throw new AppError(404, "Product not found");
     return product;
   },
-
+  async create(data) {
+    await assertCategoryExists(data.category);
+    const product = await Product.create(data);
+    return product.populate(withCategory);
+  },
 };
 
 module.exports = { productService };
