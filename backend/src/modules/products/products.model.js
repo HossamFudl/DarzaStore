@@ -37,7 +37,6 @@ const productSchema = new Schema(
       required: true,
       trim: true,
       maxLength: 2000,
-      default: "",
     },
     color: { type: String, required: true, trim: true, maxLength: 30 },
     priceCents: { type: Number, required: true, validate: wholeNumber, min: 1 },
