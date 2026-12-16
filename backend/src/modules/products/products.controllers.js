@@ -14,7 +14,9 @@ const productController = {
   update: async (req, res) => {
     res.json(await productService.update(req.valid.params.id, req.valid.body));
   },
-
+  remove: async (req, res) => {
+    res.status(204).end();
+  },
 };
 
 module.exports = { productController };
