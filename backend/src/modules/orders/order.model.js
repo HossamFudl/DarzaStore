@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 const { modelOptions } = require("../../db/modelOptions");
 const { Schema } = mongoose;
 
-const ORDER_STATUS = ["PENDING", "PAID", "SHIPPED", "CANCELLED"];
+const ORDER_STATUSES = ["PENDING", "PAID", "SHIPPED", "CANCELLED"];
 
 const embedded = { _id: false, id: false };
 
@@ -23,7 +23,7 @@ const orderItemSchema = new Schema(
   embedded,
 );
 
-const addressschema = new Schema(
+const addressSchema = new Schema(
   {
     fullName: { type: String, required: true },
     phone: { type: String, required: true },
