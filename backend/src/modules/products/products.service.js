@@ -49,6 +49,10 @@ const productService = {
     await product.save();
     return product.populate(withCategory);
   },
+  async remove(id) {
+    const product = await Product.findByIdAndDelete(id);
+    if (!product) throw new AppError(404, "Product not found");
+  },
 };
 
 module.exports = { productService };
