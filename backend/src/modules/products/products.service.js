@@ -1,6 +1,6 @@
-const { AppError } = require("../../utils/AppError");
+const AppError = require("../../utils/AppError");
 const { escapeRegex, paginate } = require("../../utils/pagination");
-const { Category } = require("../categories/categories.model");
+const Category = require("../categories/categories.model");
 const { Product } = require("./products.model");
 
 const SORTS = {
@@ -30,5 +30,12 @@ const productService = {
       populate: [withCategory],
     });
   },
-  
+  async getById(id) {
+    const product = await Product.findById(id).populate(withCategory);
+    if (!product) throw new AppError(404, "Product not found");
+    return product;
+  },
+
 };
+
+module.exports = { productService };
