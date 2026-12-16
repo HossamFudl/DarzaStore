@@ -7,6 +7,7 @@ const notFound = require("./middlewares/notFound");
 const { errorHandler } = require("./middlewares/errorHandler");
 
 const categoryRoutes = require("./modules/categories/categories.routes");
+const productRoutes = require("./modules/products/products.routes");
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.use("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
 app.use("/api/categories", categoryRoutes);
+app.use("/api/products", productRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
