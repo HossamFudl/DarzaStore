@@ -6,13 +6,14 @@ const size = z.enum(SIZES);
 
 const fields = {
   name: z.string().trim().min(2).max(100),
-  description: z.string().trim().min(1, "Description is required").max(2000),
+  description: z.string().trim().max(2000).optional(),
   color: z.string().trim().min(2).max(30),
   priceCents: z.number().int().min(1).max(100_000_000),
   imageUrl: z
     .string()
     .trim()
-    .regex(/^(https:\/\/|\/(?!\/))/, "Must start with https:// or /"),
+    .regex(/^(https:\/\/|\/(?!\/))/, "Must start with https:// or /")
+    .optional(),
   category: objectId,
   sizes: z
     .array(z.object({ size, stock: z.number().int().min(0).max(100_000) }))

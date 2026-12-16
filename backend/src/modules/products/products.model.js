@@ -32,12 +32,7 @@ const productSchema = new Schema(
       minLength: 2,
       maxLength: 100,
     },
-    description: {
-      type: String,
-      required: true,
-      trim: true,
-      maxLength: 2000,
-    },
+    description: { type: String, trim: true, maxLength: 2000, default: "" },
     color: { type: String, required: true, trim: true, maxLength: 30 },
     priceCents: { type: Number, required: true, validate: wholeNumber, min: 1 },
     imageUrl: { type: String, trim: true, default: "" },
