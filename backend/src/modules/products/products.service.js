@@ -40,6 +40,15 @@ const productService = {
     const product = await Product.create(data);
     return product.populate(withCategory);
   },
+  async update(id, data) {
+    if (data.category) await assertCategoryExists(data.category);
+
+    const product = await Product.findById(id);
+    if (!product) throw new AppError(404, "Product not found");
+    product.set(data);
+    await product.save();
+    return product.populate(withCategory);
+  },
 };
 
 module.exports = { productService };
