@@ -8,7 +8,7 @@ const authService = {
   register: async ({ name, email, password }) => {
     const exist = await User.exists({ email });
     if (exist) {
-      throw new AppError(409, "This email already exist");
+      throw new AppError(409, "This email already exists");
     }
     const passwordHash = await bcrypt.hash(password, 10);
     const user = await User.create({
@@ -26,6 +26,12 @@ const authService = {
       throw new AppError(401, "Invalid email or password");
     }
     return user;
+  },
+  signToken: (user) => {
+    const token = jwt.sign({ userId: user.id }, env.JWT_SECRET, {
+      expiresIn: "7d",
+    });
+    return token;
   },
 };
 
