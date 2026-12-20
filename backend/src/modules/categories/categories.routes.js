@@ -10,13 +10,14 @@ const router = express.Router();
 const adminOnly = [requireAuth, requireRole("ADMIN")];
 
 router.get("/", c.list);
-router.post("/", validate(categoryBody), c.create);
+router.post("/", adminOnly, validate(categoryBody), c.create);
 router.patch(
   "/:id",
+  adminOnly,
   validate(idParams, "params"),
   validate(categoryBody),
   c.update,
 );
-router.delete("/:id", validate(idParams, "params"), c.remove);
+router.delete("/:id", adminOnly, validate(idParams, "params"), c.remove);
 
 module.exports = router;
