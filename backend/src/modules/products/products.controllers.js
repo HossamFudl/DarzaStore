@@ -15,6 +15,7 @@ const productController = {
     res.json(await productService.update(req.valid.params.id, req.valid.body));
   },
   remove: async (req, res) => {
+    await productService.remove(req.valid.params.id);
     res.status(204).end();
   },
 };
