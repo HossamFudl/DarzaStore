@@ -1,4 +1,4 @@
-const AppError = require("../utils/AppError");
+const { AppError } = require("../utils/AppError");
 const { env } = require("../config/env");
 
 // body-parser and other http-errors set `type` for known request problems

@@ -1,5 +1,5 @@
 // src/middlewares/validate.js
-const AppError = require("../utils/AppError");
+const { AppError } = require("../utils/AppError");
 
 const validate = (schema, source = "body") => (req, res, next) => {
   const result = schema.safeParse(req[source]);
