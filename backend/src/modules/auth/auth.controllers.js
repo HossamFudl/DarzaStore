@@ -1,4 +1,4 @@
-const authService = require("./auth.service");
+const { authService } = require("./auth.service");
 const { env } = require("../../config/env");
 
 const cookieOptions = {
@@ -23,7 +23,7 @@ const authControllers = {
     sendUser(res, 201, await authService.register(req.valid.body));
   },
   login: async (req, res) => {
-    sendUser(res, 200, authService.login(req.valid.body));
+    sendUser(res, 200, await authService.login(req.valid.body));
   },
 };
 
