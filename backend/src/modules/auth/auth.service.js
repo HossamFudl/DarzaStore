@@ -1,8 +1,8 @@
-const User = require("../users/users.model");
+const { User } = require("../users/users.model");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { env } = require("../../config/env");
-const AppError = require("../../utils/AppError");
+const { AppError } = require("../../utils/AppError");
 
 const authService = {
   register: async ({ name, email, password }) => {

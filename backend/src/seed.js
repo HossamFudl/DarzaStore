@@ -2,7 +2,7 @@
 const bcrypt = require("bcryptjs");
 const mongoose = require("mongoose");
 const connectDB = require("./db/connect");
-const User = require("./modules/users/users.model");
+const { User } = require("./modules/users/users.model");
 const Category = require("./modules/categories/categories.model");
 const { env } = require("./config/env");
 const { Product } = require("./modules/products/products.model");

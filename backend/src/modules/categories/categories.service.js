@@ -1,6 +1,6 @@
 const { Product } = require("../products/products.model");
 const Category = require("./categories.model");
-const AppError = require("../../utils/AppError");
+const { AppError } = require("../../utils/AppError");
 
 const categoryService = {
   list() {

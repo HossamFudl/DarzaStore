@@ -1,4 +1,4 @@
-const AppError = require("../../utils/AppError");
+const { AppError } = require("../../utils/AppError");
 const { escapeRegex, paginate } = require("../../utils/pagination");
 const Category = require("../categories/categories.model");
 const { Product } = require("./products.model");
