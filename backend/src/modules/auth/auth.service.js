@@ -18,6 +18,15 @@ const authService = {
     });
     return user;
   },
+  login: async ({ email, password }) => {
+    const user = await User.findOne({ email }).select("+passwordHash");
+    const passwordRight =
+      user && (await bcrypt.compare(password, user.passwordHash));
+    if (!passwordRight) {
+      throw new AppError(401, "Invalid email or password");
+    }
+    return user;
+  },
 };
 
 module.exports = { authService };
