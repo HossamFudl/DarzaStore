@@ -22,6 +22,9 @@ const authControllers = {
   register: async (req, res) => {
     sendUser(res, 201, await authService.register(req.valid.body));
   },
+  login: async (req, res) => {
+    sendUser(res, 200, authService.login(req.valid.body));
+  },
 };
 
 module.exports = { authControllers };
