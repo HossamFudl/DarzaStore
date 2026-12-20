@@ -25,6 +25,13 @@ const authControllers = {
   login: async (req, res) => {
     sendUser(res, 200, await authService.login(req.valid.body));
   },
+  logout: (req, res) => {
+    res.clearCookie("token", { ...cookieOptions });
+    res.status(204).end();
+  },
+  me: (req, res) => {
+    res.json(req.user);
+  },
 };
 
 module.exports = { authControllers };
