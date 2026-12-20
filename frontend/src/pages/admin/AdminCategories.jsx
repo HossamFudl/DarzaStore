@@ -30,7 +30,7 @@ export default function AdminCategories() {
 
   return (
     <>
-      <PageTitle>Categories</PageTitle>
+      <PageTitle size="sm" sub="The types customers filter by. A category that still has products can't be deleted.">Categories</PageTitle>
       <form onSubmit={onCreate} className="mb-2 flex max-w-md items-end gap-3" noValidate>
         <div className="flex-1">
           <label htmlFor="new-category" className="mb-1.5 block text-sm font-medium">New category</label>
@@ -47,9 +47,9 @@ export default function AdminCategories() {
       ) : data.length === 0 ? (
         <EmptyState title="No categories yet." text="Add one above, then you can put products in it." />
       ) : (
-        <ul className="max-w-xl divide-y divide-[var(--line)] rounded-2xl border border-[var(--line)]">
+        <ul className="max-w-xl divide-y divide-[var(--line)] border-y border-[var(--line)]">
           {data.map((c) => (
-            <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
+            <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
               {editId === c.id ? (
                 <form onSubmit={onRename} className="flex flex-1 gap-2" noValidate>
                   <label className="sr-only" htmlFor="rename">Category name</label>
@@ -59,7 +59,7 @@ export default function AdminCategories() {
                 </form>
               ) : (
                 <>
-                  <span className="font-semibold">{c.name}</span>
+                  <span className="font-display text-lg font-bold">{c.name}</span>
                   <div className="flex gap-1">
                     <Button
                       variant="secondary"

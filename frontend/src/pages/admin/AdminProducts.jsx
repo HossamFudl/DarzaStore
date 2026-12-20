@@ -7,22 +7,22 @@ import { LOW_STOCK, formatPrice, isSoldOut, sizeLabel } from "../../lib/money.js
 import ConfirmDialog from "./ConfirmDialog.jsx";
 import ProductForm from "./ProductForm.jsx";
 
-// Low and sold-out sizes are easy to see: amber for low, struck through for sold out.
+// Low and sold-out sizes are easy to see: a thread-red outline for low, struck through for sold out.
 function StockChips({ product }) {
   if (isSoldOut(product)) {
-    return <span className="inline-block rounded-full bg-thread px-2.5 py-0.5 text-xs font-semibold text-white">Sold out</span>;
+    return <span className="inline-block rounded-full bg-thread-deep px-2.5 py-0.5 text-xs font-semibold text-white">Sold out</span>;
   }
   return (
     <ul className="flex flex-wrap gap-1.5">
       {product.sizes.map((s) => (
         <li
           key={s.size}
-          className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+          className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
             s.stock === 0
-              ? "bg-[var(--surface)] text-[var(--muted)] line-through"
+              ? "border-transparent bg-[var(--surface)] text-[var(--muted)] line-through"
               : s.stock <= LOW_STOCK
-                ? "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200"
-                : "bg-[var(--surface)]"
+                ? "border-[var(--accent-text)] text-[var(--accent-text)]"
+                : "border-transparent bg-[var(--surface)]"
           }`}
         >
           {sizeLabel(s.size)}: {s.stock}
@@ -53,10 +53,13 @@ export default function AdminProducts() {
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-        <PageTitle>Products</PageTitle>
-        <Button onClick={() => setEditing("new")}><Plus size={16} aria-hidden="true" /> New product</Button>
-      </div>
+      <PageTitle
+        size="sm"
+        sub="Sizes in red are running low. Struck-through sizes are sold out."
+        action={<Button onClick={() => setEditing("new")}><Plus size={16} aria-hidden="true" /> New product</Button>}
+      >
+        Products
+      </PageTitle>
 
       <div className="relative mb-6 max-w-sm">
         <label htmlFor="admin-search" className="sr-only">Search products</label>
@@ -76,13 +79,15 @@ export default function AdminProducts() {
         />
       ) : (
         <>
-          <ul className="divide-y divide-[var(--line)] rounded-2xl border border-[var(--line)]">
+          <ul className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
             {data.data.map((p) => (
-              <li key={p.id} className="flex flex-wrap items-center gap-4 p-4">
+              <li key={p.id} className="flex flex-wrap items-center gap-4 py-4">
                 <ProductImage src={p.imageUrl} alt="" className="aspect-[4/5] w-14 rounded-md" />
                 <div className="min-w-40 flex-1">
-                  <p className="font-display font-bold">{p.name}</p>
-                  <p className="text-sm text-[var(--muted)]">{p.color} · {p.category.name} · {formatPrice(p.priceCents)}</p>
+                  <p className="font-display font-bold">
+                    {p.name} <span className="ml-1 font-sans font-normal text-[var(--muted)]">{formatPrice(p.priceCents)}</span>
+                  </p>
+                  <p className="text-sm text-[var(--muted)]">{p.color}, in {p.category.name}</p>
                   <div className="mt-2"><StockChips product={p} /></div>
                 </div>
                 <div className="flex gap-1">

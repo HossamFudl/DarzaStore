@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useCart } from "../context/CartContext.jsx";
 import { MAX_QUANTITY } from "../lib/cart.js";
-import { formatPrice, sizeLabel } from "../lib/money.js";
+import { formatPrice, sizeLabel, sizePhrase } from "../lib/money.js";
 import { ErrorState, ProductImage, Skeleton } from "./ui.jsx";
 
 const NOTE = {
@@ -29,7 +29,7 @@ export default function CartLines({ summary, compact = false }) {
           <li key={l.key} className="flex gap-4 py-4">
             <div className="w-20 shrink-0 sm:w-24">
               {l.product ? (
-                <ProductImage src={l.product.imageUrl} alt={`${l.product.name}, ${l.product.color}`} className="aspect-[4/5] w-full rounded-lg" />
+                <ProductImage src={l.product.imageUrl} alt={`${l.product.name}, ${l.product.color}`} className="aspect-[4/5] w-full rounded-md" />
               ) : (
                 <ProductImage alt="Removed product" className="aspect-[4/5] w-full rounded-lg" />
               )}
@@ -43,7 +43,7 @@ export default function CartLines({ summary, compact = false }) {
                     <span className="font-display font-bold">Product removed</span>
                   )}
                   <p className="text-sm text-[var(--muted)]">
-                    {l.product?.color}{l.product ? " · " : ""}{sizeLabel(l.size)}
+                    {l.product ? `${l.product.color}, ${sizePhrase(l.size)}` : sizeLabel(l.size)}
                   </p>
                 </div>
                 {l.product && <p className="font-display font-bold">{formatPrice(l.product.priceCents * l.quantity)}</p>}

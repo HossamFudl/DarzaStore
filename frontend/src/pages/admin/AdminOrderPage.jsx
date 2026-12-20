@@ -1,8 +1,8 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useOrder, useUpdateStatus } from "../../api/hooks.js";
 import OrderDetail from "../../components/OrderDetail.jsx";
-import OrderProgress from "../../components/OrderProgress.jsx";
-import { Button, ErrorState, FormError, LinkButton, Skeleton } from "../../components/ui.jsx";
+import OrderHeader from "../../components/OrderHeader.jsx";
+import { Button, EmptyState, ErrorState, FormError, LinkButton, Skeleton } from "../../components/ui.jsx";
 import { ALLOWED_MOVES, statusActionLabel } from "../../lib/status.js";
 
 export default function AdminOrderPage() {
@@ -10,13 +10,14 @@ export default function AdminOrderPage() {
   const { data: order, isLoading, isError, error, refetch } = useOrder(id);
   const update = useUpdateStatus();
 
-  if (isLoading) return <><Skeleton className="h-10 w-64" /><Skeleton className="mt-8 h-64 w-full" /></>;
+  if (isLoading) return <><Skeleton className="h-14 w-72" /><Skeleton className="mt-10 h-64 w-full" /></>;
   if (isError && error.status === 404) {
     return (
-      <div className="py-16 text-center">
-        <h1 className="text-2xl">We can't find this order.</h1>
-        <LinkButton to="/admin/orders" className="mt-6">Back to orders</LinkButton>
-      </div>
+      <EmptyState
+        title="We can't find this order."
+        text="Check the number. Search for it in the orders list."
+        action={<LinkButton to="/admin/orders">Back to orders</LinkButton>}
+      />
     );
   }
   if (isError) return <ErrorState error={error} onRetry={refetch} />;
@@ -24,16 +25,14 @@ export default function AdminOrderPage() {
   const moves = ALLOWED_MOVES[order.status];
   return (
     <>
-      <Link to="/admin/orders" className="text-sm underline">All orders</Link>
-      <h1 className="mt-2 text-3xl">Order {order.number}</h1>
-      <div className="my-8 max-w-xl"><OrderProgress status={order.status} /></div>
+      <OrderHeader order={order} backTo="/admin/orders" backLabel="All orders" />
       <OrderDetail order={order}>
-        <div className="rounded-2xl border border-[var(--line)] p-5">
+        <div className="rounded-xl border border-[var(--line)] p-6">
           <h2 className="font-display text-base">Change status</h2>
           {moves.length === 0 ? (
             <p className="mt-2 text-sm text-[var(--muted)]">This order is final. It can't change any more.</p>
           ) : (
-            <div className="mt-3 grid gap-2">
+            <div className="mt-4 grid gap-2">
               {moves.map((status) => (
                 <Button
                   key={status}

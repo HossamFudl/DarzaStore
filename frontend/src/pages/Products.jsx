@@ -13,10 +13,11 @@ const SORTS = [
   ["-price", "Price: high to low"],
   ["name", "Name"],
 ];
-const chip = (on) =>
-  `rounded-full border px-4 py-2 text-sm font-semibold ${
-    on ? "border-[var(--text)] bg-[var(--text)] text-[var(--bg)]" : "border-[var(--line)] hover:bg-[var(--surface)]"
-  }`;
+const on = "border-[var(--text)] bg-[var(--text)] text-[var(--bg)]";
+const off = "border-[var(--line)] hover:border-[var(--text)]";
+// Types are pills; sizes are the same squares as on the product page.
+const chip = (active) => `rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${active ? on : off}`;
+const sizeBox = (active, wide) => `${wide ? "px-3" : "w-12"} h-11 rounded-lg border text-sm font-semibold transition-colors ${active ? on : off}`;
 
 export default function Products() {
   const [params, setParams] = useSearchParams();
@@ -56,13 +57,23 @@ export default function Products() {
   const categories = useCategories();
   const [showFilters, setShowFilters] = useState(false);
   const filtered = query.search || query.category || query.size;
+  const category = (categories.data || []).find((c) => c.id === query.category);
+  const total = data?.meta?.total;
 
   return (
-    <Container className="py-10">
-      <PageTitle>Shop</PageTitle>
+    <Container className="py-10 md:py-14">
+      <PageTitle
+        sub={
+          total === undefined
+            ? "Simple clothes, sewn well."
+            : `${total} ${total === 1 ? "piece" : "pieces"}${query.size ? ` in ${sizeLabel(query.size)}` : ""}${query.search ? ` matching "${query.search}"` : ""}.`
+        }
+      >
+        {category ? category.name : "Everything"}
+      </PageTitle>
 
-      <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
-        <aside className="space-y-6" aria-label="Filters">
+      <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
+        <aside className="space-y-7 lg:sticky lg:top-24 lg:h-fit" aria-label="Filters">
           <div role="search">
             <label htmlFor="search" className="mb-1.5 block text-sm font-medium">Search</label>
             <div className="relative">
@@ -99,7 +110,7 @@ export default function Products() {
             <legend className="mb-2 text-sm font-medium">Size in stock</legend>
             <div className="flex flex-wrap gap-2">
               {SIZES.map((s) => (
-                <button key={s} className={chip(query.size === s)} aria-pressed={query.size === s} onClick={() => update({ size: query.size === s ? "" : s })}>
+                <button key={s} className={sizeBox(query.size === s, s === "ONE")} aria-pressed={query.size === s} onClick={() => update({ size: query.size === s ? "" : s })}>
                   {sizeLabel(s)}
                 </button>
               ))}
@@ -136,13 +147,12 @@ export default function Products() {
           ) : data.data.length === 0 ? (
             <EmptyState
               title="Nothing matches."
-              text="Try another size or a shorter search."
+              text="Try another size, another type or a shorter search."
               action={<Button variant="secondary" onClick={() => setParams({})}>Clear filters</Button>}
             />
           ) : (
             <>
-              <p className="mb-4 text-sm text-[var(--muted)]">{data.meta.total} {data.meta.total === 1 ? "product" : "products"}</p>
-              <div className={`grid grid-cols-2 gap-x-4 gap-y-10 xl:grid-cols-3 ${isPlaceholderData ? "opacity-60" : ""}`}>
+              <div className={`grid grid-cols-2 gap-x-4 gap-y-10 transition-opacity sm:gap-x-6 xl:grid-cols-3 ${isPlaceholderData ? "opacity-60" : ""}`}>
                 {data.data.map((p) => <ProductCard key={p.id} product={p} />)}
               </div>
               <Pagination

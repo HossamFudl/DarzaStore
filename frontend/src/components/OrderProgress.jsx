@@ -7,10 +7,14 @@ const STEPS = [
   ["SHIPPED", "Shipped"],
 ];
 
-// The steps of an order, joined by the running stitch.
+// The steps of an order, joined by the running stitch. The stitch is red as far as the order has come.
 export default function OrderProgress({ status }) {
   if (status === "CANCELLED") {
-    return <p className="rounded-lg bg-[var(--surface)] px-4 py-3 text-sm">This order was cancelled. The items went back on the shelf.</p>;
+    return (
+      <p className="border-l-2 border-[var(--muted)] py-1 pl-4 text-[var(--muted)]">
+        This order was cancelled. The items went back on the shelf.
+      </p>
+    );
   }
   const current = STEPS.findIndex(([s]) => s === status);
   return (
@@ -21,16 +25,19 @@ export default function OrderProgress({ status }) {
           <li key={key} className="flex flex-1 items-start last:flex-none" aria-current={i === current ? "step" : undefined}>
             <div className="flex flex-col items-center gap-2">
               <span
-                className={`flex h-8 w-8 items-center justify-center rounded-full border-2 text-sm font-bold ${
+                className={`flex h-10 w-10 items-center justify-center rounded-full border-2 font-display text-sm font-bold ${
                   done ? "border-thread bg-thread text-white" : "border-[var(--line)] text-[var(--muted)]"
                 }`}
               >
-                {done ? <Check size={16} aria-hidden="true" /> : i + 1}
+                {done ? <Check size={18} aria-hidden="true" /> : i + 1}
               </span>
-              <span className={`text-xs font-semibold ${done ? "" : "text-[var(--muted)]"}`}>{label}</span>
+              <span className={`text-sm font-semibold ${done ? "" : "text-[var(--muted)]"}`}>
+                {label}
+                <span className="sr-only">{done ? ", done" : ", not yet"}</span>
+              </span>
             </div>
             {i < STEPS.length - 1 && (
-              <div className={`mx-2 mt-4 flex-1 ${i < current ? "text-[var(--accent)]" : "text-[var(--line)]"}`}>
+              <div className={`mx-3 mt-5 flex-1 ${i < current ? "text-[var(--accent)]" : "text-[var(--line)]"}`}>
                 <Stitch />
               </div>
             )}

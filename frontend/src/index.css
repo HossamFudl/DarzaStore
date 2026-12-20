@@ -2,8 +2,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Schibsted Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-arabic: "Reem Kufi", "Schibsted Grotesk", sans-serif;
   --color-ink: #16181d;
   --color-thread: #d9303e;
   --color-thread-deep: #b3202d; /* hover only */
@@ -20,6 +21,7 @@
   --accent: #d9303e;
   --accent-text: #b3202d; /* red that passes AA as small text on white */
   --soft: #c9daee;
+  --table: #aac2df; /* a deeper chambray, so chambray and fog garments both stand out on it */
 }
 .dark {
   --bg: #111317;
@@ -30,13 +32,16 @@
   --accent: #d9303e;
   --accent-text: #ff6b76;
   --soft: #26364a;
+  --table: #26364a;
 }
 
 @layer base {
   html { color-scheme: light; }
   html.dark { color-scheme: dark; }
   body { background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
+  body { font-size: 1rem; line-height: 1.6; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  h2 { font-weight: 800; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
   button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 }
@@ -53,6 +58,44 @@
 @keyframes shimmer { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
 .skeleton { background: var(--surface); border-radius: 6px; animation: shimmer 1.4s ease-in-out infinite; }
 
+/* Home: the garments are laid on the table one after another. The one page-load moment. */
+@keyframes lay-down {
+  from { opacity: 0; transform: translateY(-18px) rotate(-2.5deg) scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+.lay-down { animation: lay-down 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.hero-copy { animation: rise 0.5s ease-out backwards; }
+
+/* Home: the stitch that joins the order steps, sewn in when the steps scroll into view */
+.step-stitch {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 15px);
+  border-radius: 2px;
+  top: 19px; left: 3rem; right: -1.5rem; /* from this marker to the next one */
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.7s ease-out;
+}
+.is-sewn .step-stitch { clip-path: inset(0 0 0 0); }
+@media (max-width: 47.99rem) {
+  .step-stitch {
+    width: 2px; height: auto; left: 19px; right: auto; top: 3rem; bottom: -2rem;
+    background: repeating-linear-gradient(180deg, currentColor 0 7px, transparent 7px 15px);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* Home: "New in" is staggered like a lookbook spread, not a flat grid */
+@media (min-width: 64rem) {
+  .stagger-grid > :nth-child(even) { transform: translateY(3.5rem); }
+  .stagger-grid { padding-bottom: 3.5rem; }
+}
+@media (max-width: 63.99rem) {
+  .stagger-grid > :nth-child(even) { transform: translateY(2rem); }
+  .stagger-grid { padding-bottom: 2rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .step-stitch { clip-path: none !important; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }

@@ -31,7 +31,7 @@ export default function AdminOrders() {
 
   return (
     <>
-      <PageTitle>Orders</PageTitle>
+      <PageTitle size="sm" sub="Every order from every customer, newest first.">Orders</PageTitle>
       <div className="mb-6 flex flex-wrap gap-4">
         <div className="relative w-full max-w-xs">
           <label htmlFor="order-search" className="sr-only">Search by order number</label>
@@ -55,12 +55,17 @@ export default function AdminOrders() {
         <EmptyState title="No orders found." text="Try another number or status." />
       ) : (
         <>
-          <ul className="divide-y divide-[var(--line)] rounded-2xl border border-[var(--line)]">
+          <div className="hidden grid-cols-[110px_1fr_110px_90px_100px] gap-x-4 px-3 pb-2 text-xs font-semibold text-[var(--muted)] sm:grid" aria-hidden="true">
+            <span>Order</span><span>Customer</span><span>Placed</span><span className="text-right">Total</span><span>Status</span>
+          </div>
+          <ul className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
             {data.data.map((o) => (
               <li key={o.id}>
-                <Link to={`/admin/orders/${o.id}`} className="grid grid-cols-2 items-center gap-x-4 gap-y-1 p-4 hover:bg-[var(--surface)] sm:grid-cols-[110px_1fr_110px_90px_100px]">
+                <Link to={`/admin/orders/${o.id}`} className="grid grid-cols-2 items-center gap-x-4 gap-y-1 px-3 py-4 hover:bg-[var(--surface)] sm:grid-cols-[110px_1fr_110px_90px_100px]">
                   <span className="font-display font-bold">{o.number}</span>
-                  <span className="order-last col-span-2 truncate text-sm text-[var(--muted)] sm:order-none sm:col-span-1">{o.user.name} · {o.user.email}</span>
+                  <span className="order-last col-span-2 min-w-0 truncate text-sm sm:order-none sm:col-span-1">
+                    {o.user.name} <span className="text-[var(--muted)]">{o.user.email}</span>
+                  </span>
                   <span className="text-right text-sm text-[var(--muted)] sm:text-left">{formatDate(o.createdAt)}</span>
                   <span className="font-display font-bold sm:text-right">{formatPrice(o.totalCents)}</span>
                   <span className="justify-self-end sm:justify-self-start"><StatusBadge status={o.status} /></span>

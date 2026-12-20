@@ -55,29 +55,31 @@ export const Skeleton = ({ className }) => <div className={cx("skeleton", classN
 export function ProductCardSkeleton() {
   return (
     <div aria-hidden="true">
-      <Skeleton className="aspect-[4/5] w-full rounded-xl" />
+      <Skeleton className="aspect-[4/5] w-full rounded-lg" />
       <Skeleton className="mt-3 h-4 w-3/4" />
       <Skeleton className="mt-2 h-4 w-1/3" />
     </div>
   );
 }
 
+// Empty and error states: a quiet panel, left-aligned, that always says what to do next.
 export function EmptyState({ title, text, action }) {
   return (
-    <div className="mx-auto max-w-sm py-16 text-center">
-      <h2 className="text-xl">{title}</h2>
-      {text && <p className="mt-2 text-[var(--muted)]">{text}</p>}
-      {action && <div className="mt-6 flex justify-center">{action}</div>}
+    <div className="rounded-xl bg-[var(--surface)] px-6 py-12 sm:px-10 sm:py-16">
+      <h2 className="max-w-md text-2xl sm:text-3xl">{title}</h2>
+      {text && <p className="mt-3 max-w-md text-[var(--muted)]">{text}</p>}
+      {action && <div className="mt-8 flex flex-wrap gap-3">{action}</div>}
     </div>
   );
 }
 
 export function ErrorState({ error, onRetry, title = "We couldn't load this" }) {
   return (
-    <div role="alert" className="mx-auto max-w-sm py-16 text-center">
-      <AlertCircle className="mx-auto text-[var(--accent-text)]" size={32} aria-hidden="true" />
-      <h2 className="mt-3 text-xl">{title}</h2>
-      <p className="mt-2 text-[var(--muted)]">{error?.message || "Please try again."}</p>
+    <div role="alert" className="rounded-xl border border-[var(--line)] px-6 py-10 sm:px-10">
+      <h2 className="flex items-center gap-3 text-xl sm:text-2xl">
+        <AlertCircle className="shrink-0 text-[var(--accent-text)]" size={24} aria-hidden="true" /> {title}
+      </h2>
+      <p className="mt-3 max-w-md text-[var(--muted)]">{error?.message || "Check your connection, then try again."}</p>
       {onRetry && <Button variant="secondary" className="mt-6" onClick={onRetry}>Try again</Button>}
     </div>
   );
@@ -89,11 +91,11 @@ export function FormError({ children }) {
 }
 
 // Shows the picture, or a neat placeholder when it is missing or fails.
-export function ProductImage({ src, alt, className, contain = false }) {
+export function ProductImage({ src, alt, className, style, contain = false, eager = false }) {
   const [failed, setFailed] = useState(false);
   if (!src || failed) {
     return (
-      <div role="img" aria-label={alt} className={cx("flex items-center justify-center bg-[var(--soft)] text-[var(--muted)]", className)}>
+      <div role={alt ? "img" : undefined} aria-label={alt || undefined} style={style} className={cx("flex items-center justify-center bg-[var(--soft)] text-[var(--muted)]", className)}>
         <ImageOff size={28} aria-hidden="true" />
       </div>
     );
@@ -102,21 +104,27 @@ export function ProductImage({ src, alt, className, contain = false }) {
     <img
       src={src}
       alt={alt}
-      loading="lazy"
+      style={style}
+      width={400}
+      height={500}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
+      decoding="async"
       onError={() => setFailed(true)}
       className={cx("bg-[var(--soft)]", contain ? "object-contain" : "object-cover", className)}
     />
   );
 }
 
+// Status in brand colours only: outlined while waiting, chambray once paid, solid ink once it's on its way.
 const STATUS = {
-  PENDING: "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200",
-  PAID: "bg-sky-100 text-sky-900 dark:bg-sky-900/40 dark:text-sky-200",
-  SHIPPED: "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200",
-  CANCELLED: "bg-[var(--surface)] text-[var(--muted)]",
+  PENDING: "border-[var(--text)] text-[var(--text)]",
+  PAID: "border-transparent bg-[var(--soft)] text-[var(--text)]",
+  SHIPPED: "border-transparent bg-[var(--text)] text-[var(--bg)]",
+  CANCELLED: "border-transparent bg-[var(--surface)] text-[var(--muted)] line-through",
 };
 export const StatusBadge = ({ status }) => (
-  <span className={cx("inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold", STATUS[status])}>
+  <span className={cx("inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold", STATUS[status])}>
     {status.charAt(0) + status.slice(1).toLowerCase()}
   </span>
 );
@@ -146,10 +154,16 @@ export function Stitch({ className, vertical = false }) {
   );
 }
 
-export const PageTitle = ({ children, sub }) => (
-  <div className="mb-8">
-    <h1 className="text-3xl sm:text-4xl">{children}</h1>
-    {sub && <p className="mt-2 text-[var(--muted)]">{sub}</p>}
+// The page's heading. "lg" for shop pages (the same voice as the home page), "sm" for admin tools.
+export const PageTitle = ({ children, sub, size = "lg", action }) => (
+  <div className={cx("flex flex-wrap items-end justify-between gap-x-6 gap-y-4", size === "lg" ? "mb-10 md:mb-14" : "mb-8")}>
+    <div>
+      <h1 className={size === "lg" ? "text-[clamp(2.5rem,5.5vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.035em]" : "text-3xl font-extrabold tracking-[-0.025em]"}>
+        {children}
+      </h1>
+      {sub && <p className="mt-3 max-w-lg text-[var(--muted)]">{sub}</p>}
+    </div>
+    {action}
   </div>
 );
 

@@ -47,11 +47,11 @@ export default function Dialog({ open, onClose, title, children, variant = "cent
         aria-label={title}
         tabIndex={-1}
         className={`relative flex max-h-full flex-col bg-[var(--bg)] text-[var(--text)] shadow-2xl ${
-          drawer ? "drawer-in h-full w-full max-w-md" : "w-full max-w-md rounded-2xl"
+          drawer ? "drawer-in h-full w-full max-w-md" : "w-full max-w-lg rounded-xl"
         }`}
       >
         <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-4">
-          <h2 className="text-lg">{title}</h2>
+          <h2 className="text-xl font-extrabold">{title}</h2>
           <button onClick={onClose} aria-label="Close" className="rounded-full p-2 hover:bg-[var(--surface)]">
             <X size={20} />
           </button>

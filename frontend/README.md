@@ -49,7 +49,9 @@ public/
 - **Filters live in the URL** (search, category, size, sort, page), so refresh, back and shared links work.
 - **Cancelling an order refreshes product data**, because the stock goes back.
 - **Admin routes** are guarded by `RequireAdmin`, and the admin code is loaded with `React.lazy`.
-- **Brand:** thread red `#D9303E` for main buttons and small accents, ink `#16181D`, chambray and fog for soft areas. Schibsted Grotesk for headings, names and prices, Inter for the rest. The running stitch appears only between order steps, under the active menu link, and when an item is "sewn" into the cart. Light and dark themes follow the system, with a switch.
+- **Brand:** thread red `#D9303E` for main buttons and small accents, ink `#16181D`, chambray and fog for soft areas. Schibsted Grotesk for everything (800 for headings, 400/500 for text), and Reem Kufi for the Arabic word درزة only (loaded as a four-letter subset). The running stitch appears only where things are joined: between order steps (on the home page and on an order), under the active menu link, and when an item is "sewn" into the cart.
+- **One system on every page:** big display page titles (`PageTitle`, with a smaller `size="sm"` for admin), left-aligned empty and error panels with a next step, radii of 8px for images, 12px for panels and fully round for controls. Status badges use brand colours only: Pending outlined, Paid chambray, Shipped ink, Cancelled struck through. Low stock in admin is a thread-red outline. Garments always lie on the deeper chambray `--table` (home, product page, order confirmation). `SewnSteps` stitches steps together on the home page and the confirmation page, and `OrderHeader` tops both order pages.
+- **Home is a lookbook:** one garment from each category lies on a deeper-chambray "cutting table" (`--table`) and is laid down in turn on load. It is the page's one entrance animation. "New in" is staggered, "Shop by type" is a list in large type, and the four order steps are stitched together as they scroll into view. All motion is off under `prefers-reduced-motion`. Light and dark themes follow the system, with a switch.
 
 ## Limits
 

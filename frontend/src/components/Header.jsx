@@ -37,7 +37,7 @@ export default function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--bg)]/95 backdrop-blur-none">
+    <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--bg)]">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link to="/" aria-label="Darza, home" className="shrink-0">
           <img src="/logo-full.svg" alt="" className="h-8 dark:hidden" />

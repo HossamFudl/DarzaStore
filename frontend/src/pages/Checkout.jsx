@@ -8,7 +8,7 @@ import { useCreateOrder } from "../api/hooks.js";
 import { applyFieldErrors } from "../api/client.js";
 import { Button, Container, EmptyState, ErrorState, Field, FormError, LinkButton, PageTitle, ProductImage, Skeleton } from "../components/ui.jsx";
 import { addressSchema } from "../lib/schemas.js";
-import { formatPrice, sizeLabel } from "../lib/money.js";
+import { formatPrice } from "../lib/money.js";
 import { useCartSummary } from "../lib/useCartSummary.js";
 
 const FIELDS = ["fullName", "phone", "city", "street"];
@@ -33,7 +33,8 @@ export default function Checkout() {
 
   if (lines.length === 0 && !createOrder.isSuccess) {
     return (
-      <Container className="py-10">
+      <Container className="py-10 md:py-14">
+        <PageTitle>Checkout</PageTitle>
         <EmptyState title="Your cart is empty." text="Start with the T-shirts." action={<LinkButton to="/products">See the shop</LinkButton>} />
       </Container>
     );
@@ -60,20 +61,23 @@ export default function Checkout() {
   };
 
   return (
-    <Container className="py-10">
-      <PageTitle>Checkout</PageTitle>
-      <div className="grid gap-10 lg:grid-cols-[1fr_380px]">
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-          <h2 className="text-xl">Where should we send it?</h2>
+    <Container className="py-10 md:py-14">
+      <PageTitle sub="One form, and you're done. You pay in cash when it arrives.">Checkout</PageTitle>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14">
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="max-w-2xl space-y-5">
+          <h2 className="text-2xl">Where should we send it?</h2>
           <Field label="Full name" autoComplete="name" error={errors.fullName?.message} {...register("fullName")} />
           <Field label="Phone" type="tel" autoComplete="tel" hint="So the courier can call you." error={errors.phone?.message} {...register("phone")} />
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="City" autoComplete="address-level2" error={errors.city?.message} {...register("city")} />
             <Field label="Street and building" autoComplete="street-address" error={errors.street?.message} {...register("street")} />
           </div>
-          <div className="rounded-xl bg-[var(--surface)] p-4 text-sm"><strong>Payment:</strong> cash on delivery. Nothing to pay now.</div>
+          <div className="border-l-2 border-[var(--text)] py-1 pl-4 text-sm">
+            <p className="font-semibold">Payment: cash on delivery</p>
+            <p className="text-[var(--muted)]">Nothing to pay now. Your invoice is ready as soon as the order is in.</p>
+          </div>
           <FormError>{formError}</FormError>
-          <Button type="submit" loading={createOrder.isPending} disabled={!summary.ready} className="w-full sm:w-auto">Place order</Button>
+          <Button type="submit" loading={createOrder.isPending} disabled={!summary.ready} className="w-full px-8 py-3.5 text-base sm:w-auto">Place order</Button>
           {summary.data && !summary.ready && (
             <p className="text-sm text-[var(--accent-text)]">
               Some items in your cart need attention. <Link to="/cart" className="underline">Go to the cart</Link>.
@@ -81,8 +85,8 @@ export default function Checkout() {
           )}
         </form>
 
-        <aside className="h-fit rounded-2xl bg-[var(--surface)] p-6" aria-label="Order summary">
-          <h2 className="text-lg">Your order</h2>
+        <aside className="h-fit rounded-xl bg-[var(--surface)] p-6 lg:sticky lg:top-24" aria-label="Order summary">
+          <h2 className="text-xl">Your order</h2>
           {summary.isLoading ? (
             <Skeleton className="mt-4 h-32 w-full" />
           ) : summary.isError ? (
@@ -94,7 +98,7 @@ export default function Checkout() {
                   <ProductImage src={l.product?.imageUrl} alt="" className="h-20 w-16 shrink-0 rounded-md" />
                   <div className="flex-1 text-sm">
                     <p className="font-semibold">{l.product?.name || "Product removed"}</p>
-                    <p className="text-[var(--muted)]">{sizeLabel(l.size)} · Qty {l.quantity}</p>
+                    <p className="text-[var(--muted)]">{l.size === "ONE" ? "One size" : `Size ${l.size}`}, quantity {l.quantity}</p>
                     {l.status !== "ok" && (
                       <p className="text-[var(--accent-text)]">
                         {l.status === "low" ? `Only ${l.available} left` : l.status === "soldout" ? "Sold out in this size" : "No longer sold"}
@@ -106,7 +110,7 @@ export default function Checkout() {
               ))}
             </ul>
           )}
-          <p className="mt-5 flex justify-between border-t border-[var(--line)] pt-4 font-display text-lg font-bold">
+          <p className="mt-5 flex justify-between border-t border-[var(--line)] pt-5 font-display text-xl font-bold">
             <span>Total</span>
             <span>{formatPrice(summary.subtotal)}</span>
           </p>

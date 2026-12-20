@@ -4,6 +4,8 @@ const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" 
 export const formatPrice = (cents) => usd.format((cents ?? 0) / 100);
 
 export const sizeLabel = (size) => (size === "ONE" ? "One size" : size);
+// "size M" or "one size", for use inside a sentence.
+export const sizePhrase = (size) => (size === "ONE" ? "one size" : `size ${size}`);
 
 export const formatDate = (iso) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
