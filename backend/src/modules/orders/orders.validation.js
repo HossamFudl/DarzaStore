@@ -1,7 +1,7 @@
 const { z } = require("zod");
 const { objectId, pageFields } = require("../../utils/validation");
 const { SIZES } = require("../products/products.model");
-const { ORDER_STATUS } = require("./order.model");
+const { ORDER_STATUSES } = require("./order.model");
 
 const createOrderBody = z.object({
   items: z
